@@ -1,0 +1,50 @@
+sources:
+  - name: demo_src
+    description: данные из БД
+    tables:
+      - name: aircrafts
+        description: модели самолетов
+        columns:
+          - name: aircraft_code
+            description: код модели
+          - name: model
+            description: название модели
+          - name: "range"
+            description: расстояние полета
+      - name: airports
+        description: аэропорты
+        columns:
+          - name: airport_code
+            description: код
+          - name: airport_name
+            description: название
+          - name: city
+            description: город
+          - name: coordinates
+            description: координаты
+          - name: timezone
+            description: таймзона
+      - name: seats
+        description: посадочные места
+        columns:
+          - name: aircraft_code
+            description: код модели
+          - name: seat_no
+            description: номер места
+          - name: fare_conditions
+            description: класс места
+      - name: bookings
+        columns:
+          - name: book_ref
+          - name: book_date
+          - name: total_amount
+        freshness: 
+          warn_after:
+            count: 600000
+            period: hour
+          error_after:
+            count: 10000
+            period: day
+          filter: current_timestamp::date - book_date::date < 30000
+        # changed to config in v1.10
+        loaded_at_field: book_date::timestamp
